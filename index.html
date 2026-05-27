@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>De Stagiaire à Directeur Marketing 👑</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Fredoka+One&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Nunito',sans-serif;background:#fff9f0;color:#2d2d2d;min-height:100vh}
+:root{--pink:#ff6b9d;--orange:#ff9f43;--yellow:#ffd32a;--green:#26de81;--blue:#45aaf2;--purple:#a55eea;--mint:#2bcbba;--border:#ffe8cc}
+input{font-family:'Nunito',sans-serif;background:white;border:3px solid var(--border);color:#2d2d2d;border-radius:16px;padding:12px 18px;font-size:16px;font-weight:700;width:100%;transition:all .2s}
+input:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px #a55eea22}
+input::placeholder{color:#ccc;font-weight:600}
+button{font-family:'Nunito',sans-serif;cursor:pointer;border:none;border-radius:16px;font-weight:800;transition:all .15s}
+button:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 20px rgba(0,0,0,.15)}
+button:active:not(:disabled){transform:translateY(0)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.screen{display:none;min-height:100vh}
+.screen.active{display:flex}
+#screen-lobby{align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#fff9f0 0%,#ffeef8 50%,#eef6ff 100%)}
+#screen-game{flex-direction:column;background:#fff9f0}
+#screen-winner{align-items:center;justify-content:center;padding:40px;background:linear-gradient(135deg,#fff9f0,#ffeef8);flex-direction:column}
+.card{background:white;border-radius:24px;box-shadow:0 4px 0 #ffe0c0,0 8px 30px rgba(0,0,0,.08);border:2px solid var(--border)}
+.pill{padding:5px 16px;border-radius:30px;font-size:12px;font-weight:800;letter-spacing:.5px;display:inline-block}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-10px) rotate(2deg)}}
+@keyframes pop{0%{transform:scale(.3) rotate(-10deg);opacity:0}70%{transform:scale(1.15) rotate(3deg)}100%{transform:scale(1) rotate(0);opacity:1}}
+@keyframes bounce-in{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+@keyframes slide-in{from{transform:translateX(30px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes glow{0%,100%{text-shadow:0 0 20px var(--pink)}50%{text-shadow:0 0 50px var(--pink),0 0 80px var(--purple)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.confetti-piece{position:fixed;width:10px;height:10px;border-radius:2px;animation:confetti-fall 1.5s ease-out forwards;pointer-events:none;z-index:200}
+@keyframes confetti-fall{0%{opacity:1}100%{transform:translateY(80px) rotate(360deg);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ CONFIG — REMPLIS ICI ═══════════════════ -->
+<script>
+  // 👇 Colle ici tes infos JSONBin (voir instructions en bas de page)
+  const JSONBIN_KEY = "$2a$10$/YNxHG34Rwct1ZyBH2QcTOLVG.lVN2qnBz4/dXefhZJWUHAhFz9fy";  // X-Master-Key de jsonbin.io
+  const JSONBIN_BIN = "6a16e13bf47d5c455c3ccea9";  // ID du bin créé sur jsonbin.io
+</script>
+<!-- ════════════════════════════════════════════════════════════ -->
+
+<!-- ═══ LOBBY ═══ -->
+<div id="screen-lobby" class="screen active">
+  <div style="position:fixed;top:-60px;right:-60px;width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#ffd32a33,#ff9f4333);pointer-events:none"></div>
+  <div style="position:fixed;bottom:-40px;left:-40px;width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#a55eea22,#45aaf222);pointer-events:none"></div>
+
+  <div class="card" style="padding:40px;max-width:460px;width:100%;position:relative">
+    <div style="position:absolute;top:16px;left:20px;font-size:22px;animation:wiggle 2s ease-in-out infinite;animation-delay:.3s">🎉</div>
+    <div style="position:absolute;top:16px;right:20px;font-size:22px;animation:wiggle 2.2s ease-in-out infinite">⭐</div>
+
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:58px;animation:float 2.5s ease-in-out infinite;display:inline-block;margin-bottom:8px">🚀</div>
+      <h1 style="font-family:'Fredoka One',sans-serif;font-size:27px;line-height:1.2;margin:0 0 6px">
+        <span style="color:var(--purple)">De Stagiaire</span> à<br/>
+        <span style="background:linear-gradient(135deg,var(--orange),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Directeur Marketing</span> 👑
+      </h1>
+      <p style="color:#bbb;font-size:13px;font-weight:700">Quiz Web Analytics & Stratégie Digitale</p>
+    </div>
+
+    <!-- Aperçu niveaux -->
+    <div style="display:flex;justify-content:space-around;padding:14px;background:linear-gradient(135deg,#ffeef8,#f0f4ff);border-radius:16px;margin-bottom:24px;border:2px dashed #e8d5f5">
+      <div style="text-align:center"><div style="font-size:22px;filter:grayscale(1);opacity:.4">🧑‍💻</div><div style="font-size:9px;color:#ccc;font-weight:800;margin-top:3px">STAGIAIRE</div></div>
+      <div style="color:#ddd;font-size:16px;align-self:center">→</div>
+      <div style="text-align:center"><div style="font-size:22px">📱</div><div style="font-size:9px;color:#45aaf2;font-weight:800;margin-top:3px">CHARGÉ</div></div>
+      <div style="color:#ddd;font-size:16px;align-self:center">→</div>
+      <div style="text-align:center"><div style="font-size:22px">📊</div><div style="font-size:9px;color:#a55eea;font-weight:800;margin-top:3px">CHEF</div></div>
+      <div style="color:#ddd;font-size:16px;align-self:center">→</div>
+      <div style="text-align:center"><div style="font-size:26px;animation:wiggle 2s ease-in-out infinite">👑</div><div style="font-size:9px;color:var(--orange);font-weight:800;margin-top:3px">DIRECTEUR</div></div>
+    </div>
+
+    <div style="margin-bottom:16px">
+      <label style="display:block;font-size:12px;font-weight:800;color:#bbb;margin-bottom:8px;letter-spacing:1px">🏷️ NOM DE TON ÉQUIPE</label>
+      <input id="inp-team" placeholder="Ex: Les Data Masters 🔥" maxlength="20" onkeydown="if(event.key==='Enter')createRoom()"/>
+    </div>
+
+    <button onclick="createRoom()" style="width:100%;padding:18px;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-size:17px;margin-bottom:20px;box-shadow:0 5px 0 #9040d0">
+      🎮 Créer une nouvelle salle !
+    </button>
+
+    <div style="display:flex;align-items:center;gap:12px;margin:0 0 16px">
+      <div style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#ffd32a 0,#ffd32a 6px,transparent 6px,transparent 12px)"></div>
+      <span style="color:#ccc;font-size:13px;font-weight:800">ou rejoindre</span>
+      <div style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#ffd32a 0,#ffd32a 6px,transparent 6px,transparent 12px)"></div>
+    </div>
+
+    <div style="display:flex;gap:10px">
+      <input id="inp-code" placeholder="CODE 🔑" maxlength="6" style="letter-spacing:4px;font-size:20px;text-align:center;text-transform:uppercase" onkeydown="if(event.key==='Enter')joinRoom()"/>
+      <button onclick="joinRoom()" style="padding:14px 20px;background:linear-gradient(135deg,var(--green),var(--mint));color:white;font-size:14px;white-space:nowrap;box-shadow:0 4px 0 #1aac6a">Rejoindre →</button>
+    </div>
+
+    <div id="lobby-error" style="margin-top:12px;color:var(--pink);font-size:13px;text-align:center;font-weight:800;display:none"></div>
+    <div id="lobby-loading" style="margin-top:12px;text-align:center;display:none">
+      <div style="width:24px;height:24px;border:3px solid #e8e8e8;border-top-color:var(--purple);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ GAME ═══ -->
+<div id="screen-game" class="screen">
+  <div style="background:linear-gradient(135deg,var(--purple),var(--pink));padding:12px 20px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 4px 0 #c040a0">
+    <div style="background:rgba(255,255,255,.2);padding:6px 14px;border-radius:30px">
+      <span style="color:rgba(255,255,255,.7);font-size:11px;font-weight:800;letter-spacing:1px">SALLE </span>
+      <span id="hdr-code" style="color:white;font-weight:900;letter-spacing:3px;font-size:15px"></span>
+    </div>
+    <div style="background:rgba(255,255,255,.2);padding:6px 14px;border-radius:30px;display:flex;align-items:center;gap:8px">
+      <span id="hdr-emoji" style="font-size:18px"></span>
+      <span id="hdr-team" style="color:white;font-weight:800;font-size:14px"></span>
+    </div>
+    <div style="background:rgba(255,255,255,.2);padding:6px 14px;border-radius:30px">
+      <span id="hdr-qnum" style="color:white;font-size:13px;font-weight:800"></span>
+    </div>
+  </div>
+
+  <div style="flex:1;display:flex;overflow:hidden">
+    <!-- Panneau gauche -->
+    <div style="width:230px;background:white;border-right:3px solid var(--border);padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px">
+      <div id="char-card" style="border-radius:20px;padding:18px;text-align:center;transition:all .5s">
+        <div id="char-emoji" style="width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;margin:0 auto 10px;transition:all .5s"></div>
+        <div id="char-teamname" style="font-size:11px;color:#bbb;font-weight:800;letter-spacing:1px;margin-bottom:3px"></div>
+        <div id="char-level" style="font-size:16px;font-weight:900;margin-bottom:3px;font-family:'Fredoka One',sans-serif"></div>
+        <div id="char-desc" style="font-size:11px;color:#bbb;margin-bottom:12px;font-weight:700"></div>
+        <div id="char-prog-label" style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:10px;font-weight:800;color:#ccc"></div>
+        <div style="height:8px;background:#f0f0f0;border-radius:10px;overflow:hidden">
+          <div id="char-bar" style="height:100%;border-radius:10px;transition:width .6s ease;width:0%"></div>
+        </div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,#ffeef8,#f0f4ff);border-radius:16px;padding:12px;border:2px dashed #e8d5f5">
+        <p style="font-size:10px;font-weight:800;color:#ccc;letter-spacing:1px;margin:0 0 8px">🗺️ PARCOURS</p>
+        <div id="career-path"></div>
+      </div>
+
+      <div style="background:linear-gradient(135deg,var(--yellow),var(--orange));border-radius:16px;padding:14px;text-align:center;box-shadow:0 4px 0 #e6891a">
+        <div id="score-display" style="font-size:36px;font-weight:900;color:white;font-family:'Fredoka One',sans-serif;text-shadow:0 2px 4px rgba(0,0,0,.2)">0</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.8);font-weight:800">/ 20 POINTS</div>
+      </div>
+
+      <div style="background:#f9f9ff;border-radius:16px;padding:12px;border:2px solid #ebe8ff">
+        <p style="font-size:10px;font-weight:800;color:#ccc;letter-spacing:1px;margin:0 0 8px">🏆 CLASSEMENT</p>
+        <div id="leaderboard"></div>
+      </div>
+    </div>
+
+    <!-- Zone question -->
+    <div style="flex:1;padding:30px 36px;display:flex;flex-direction:column;justify-content:center;max-width:760px">
+      <div id="q-module" style="margin-bottom:18px"></div>
+      <h2 id="q-text" style="font-size:22px;font-weight:900;margin:0 0 26px;line-height:1.5;color:#2d2d2d"></h2>
+      <div id="q-options" style="display:grid;grid-template-columns:1fr 1fr;gap:14px"></div>
+      <div id="q-feedback" style="margin-top:20px;padding:16px 22px;border-radius:18px;display:none;align-items:center;gap:14px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WINNER ═══ -->
+<div id="screen-winner" class="screen">
+  <div style="text-align:center">
+    <div style="font-size:80px;animation:pop .7s ease-out forwards;margin-bottom:16px">🏆</div>
+    <div style="font-family:'Fredoka One',sans-serif;font-size:18px;color:#ccc;margin-bottom:6px;letter-spacing:2px">FÉLICITATIONS !</div>
+    <div style="font-family:'Fredoka One',sans-serif;font-size:34px;background:linear-gradient(135deg,var(--orange),var(--pink),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px">DIRECTEUR MARKETING</div>
+    <div id="winner-name" style="font-size:28px;font-weight:900;color:#2d2d2d;margin-bottom:32px"></div>
+    <div class="card" style="padding:28px;max-width:420px;margin:0 auto 24px">
+      <p style="font-size:12px;font-weight:800;color:#ccc;letter-spacing:1px;margin:0 0 16px">🥇 CLASSEMENT FINAL</p>
+      <div id="final-leaderboard"></div>
+    </div>
+    <button onclick="location.reload()" style="padding:14px 32px;background:linear-gradient(135deg,var(--purple),var(--pink));color:white;font-size:16px;box-shadow:0 4px 0 #9040d0">🔄 Rejouer !</button>
+  </div>
+</div>
+
+<!-- LEVEL UP OVERLAY -->
+<div id="levelup-overlay" style="display:none;position:fixed;inset:0;z-index:100;align-items:center;justify-content:center;background:rgba(255,255,255,.88);backdrop-filter:blur(6px)">
+  <div style="text-align:center;animation:bounce-in .5s ease-out">
+    <div id="lu-emoji" style="font-size:72px;margin-bottom:14px"></div>
+    <div style="font-family:'Fredoka One',sans-serif;font-size:20px;color:#bbb;margin-bottom:6px;letter-spacing:2px">PROMOTION !</div>
+    <div id="lu-title" style="font-family:'Fredoka One',sans-serif;font-size:36px"></div>
+    <div id="lu-desc" style="font-size:15px;color:#aaa;margin-top:8px;font-weight:700"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════ JSONBIN API ═══════════
+const API_URL = `https://api.jsonbin.io/v3/b/${JSONBIN_BIN}`;
+
+async function readBin() {
+  const res = await fetch(API_URL + '/latest', {
+    headers: { 'X-Master-Key': JSONBIN_KEY, 'X-Bin-Meta': 'false' }
+  });
+  if (!res.ok) throw new Error('Erreur lecture JSONBin');
+  return await res.json();
+}
+
+async function writeBin(data) {
+  const res = await fetch(API_URL, {
+    method: 'PUT',
+    headers: { 'X-Master-Key': JSONBIN_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  if (!res.ok) throw new Error('Erreur écriture JSONBin');
+}
+
+async function saveTeam(room, team, score, level) {
+  try {
+    const data = await readBin();
+    if (!data[room]) data[room] = {};
+    data[room][team] = { score, level, ts: Date.now() };
+    await writeBin(data);
+  } catch(e) { console.warn('Save error:', e); }
+}
+
+async function getTeams(room) {
+  try {
+    const data = await readBin();
+    const roomData = data[room] || {};
+    return Object.entries(roomData).map(([name, v]) => ({ name, ...v })).sort((a,b) => b.score - a.score);
+  } catch(e) { return []; }
+}
+
+// ═══════════ QUESTIONS ═══════════
+const ALL_Q = [
+  {q:"Quelle est la définition du web analytics ?",o:["Créer des sites web","Mesurer, collecter et analyser les données d'un site","Gérer les campagnes pub","Optimiser le référencement"],c:1,m:"Web Analytics"},
+  {q:"Les 4 étapes du processus web analytics ?",o:["Analyse → Test → Rapport → Diffusion","Marquage → Collecte → Traitement → Reporting","Crawl → Indexation → Classement → Affichage","Stratégie → Création → Diffusion → Mesure"],c:1,m:"Web Analytics"},
+  {q:"Quel outil web analytics est le plus populaire et gratuit ?",o:["Adobe Analytics","Matomo","Google Analytics (GA4)","SimilarWeb"],c:2,m:"Web Analytics"},
+  {q:"Quelle alternative open source conserve les données sur ses propres serveurs ?",o:["Google Analytics","Adobe Analytics","Hotjar","Matomo"],c:3,m:"Web Analytics"},
+  {q:"Qu'est-ce qu'une heatmap ?",o:["Une carte météo des serveurs","Représentation graphique de navigation par code couleur","Un rapport de performance pub","Un outil de gestion de contenu"],c:1,m:"Web Analytics"},
+  {q:"Quel type de heatmap montre jusqu'où les utilisateurs descendent ?",o:["Click map","Mouse tracking","Scroll map","Eye-tracking"],c:2,m:"Web Analytics"},
+  {q:"Qu'est-ce que le taux de rebond ?",o:["Le % de visiteurs qui reviennent","Taux de clics sur les pubs","Le % quittant le site après une seule page","Nombre de pages vues par visite"],c:2,m:"Web Analytics"},
+  {q:"Combien de visiteurs uniques minimum pour un A/B test valide ?",o:["100","1 000","5 000","10 000"],c:3,m:"Web Analytics"},
+  {q:"Quel outil est spécialisé dans l'analyse concurrentielle ?",o:["Hotjar","SimilarWeb","Crazy Egg","Google Trends"],c:1,m:"Web Analytics"},
+  {q:"Que mesure le rapport 'Acquisition' dans GA4 ?",o:["Les conversions e-commerce","D'où proviennent les utilisateurs","Ce que font les utilisateurs sur le site","La fidélisation des visiteurs"],c:1,m:"Web Analytics"},
+  {q:"Qu'est-ce qu'un tag/balise en web analytics ?",o:["Un hashtag réseaux sociaux","Un code qui envoie des données à l'outil d'analyse","Un cookie de navigation","Un rapport automatique"],c:1,m:"Web Analytics"},
+  {q:"Qu'est-ce que le crawling ?",o:["L'indexation par Google","Des robots qui parcourent les pages pour examiner le contenu","Le temps de chargement des pages","La création d'un sitemap"],c:1,m:"Web Analytics"},
+  {q:"À quoi sert le Sitemap XML ?",o:["Afficher le plan du site aux visiteurs","Aider Google à explorer efficacement le site","Stocker les préférences utilisateurs","Mesurer les performances"],c:1,m:"Web Analytics"},
+  {q:"Quel rapport GA4 mesure la fidélisation des visiteurs dans le temps ?",o:["Acquisition","Engagement","Rétention","Monétisation"],c:2,m:"Web Analytics"},
+  {q:"Quelle famille de données concerne le temps de chargement des pages ?",o:["Mesure d'audience","Origine du trafic","Comportement","Performance technique"],c:3,m:"Web Analytics"},
+  {q:"Que signifie l'acronyme SMART ?",o:["Simple, Marketing, Atteignable, Réel, Test","Spécifique, Mesurable, Atteignable, Réaliste, Temporel","Stratégique, Mesurable, Automatisé, Réel, Temporel","Spécifique, Marketing, Atteignable, Réel, Temporel"],c:1,m:"Stratégie Digitale"},
+  {q:"Que signifie CRO ?",o:["Customer Relationship Optimisation","Conversion Rate Optimisation","Content Rate Organisation","Channel Revenue Optimisation"],c:1,m:"Stratégie Digitale"},
+  {q:"Quelle est la formule du taux de conversion ?",o:["(conversions × visiteurs) / 100","(conversions / visiteurs) × 100","visiteurs / conversions × 100","conversions - visiteurs × 100"],c:1,m:"Stratégie Digitale"},
+  {q:"Qu'est-ce que le retargeting ?",o:["Cibler une nouvelle audience","Recibler des utilisateurs ayant visité sans convertir","Modifier sa stratégie de contenu","Analyser les concurrents"],c:1,m:"Stratégie Digitale"},
+  {q:"Quelle est la formule de la CLV ?",o:["CPA × durée de vie","Panier moyen × fréquence d'achat × durée de vie","CA / nombre de clients","Conversions / visiteurs × durée"],c:1,m:"Stratégie Digitale"},
+  {q:"Que signifie CPA ?",o:["Coût Par Acquisition","Conversion Par Achat","Coût de Publicité Active","Canal de Performance Analytique"],c:0,m:"Stratégie Digitale"},
+  {q:"Quels sont les 4 types de tableaux de bord ?",o:["Simple, Double, Triple, Quadruple","Opérationnel, Tactique, Stratégique, Analytique","Journalier, Hebdo, Mensuel, Annuel","SEO, SEA, Social, Email"],c:1,m:"Stratégie Digitale"},
+  {q:"Quel modèle d'attribution attribue 100% au premier contact ?",o:["Dernier contact","Linéaire","Premier contact","Multi-touch"],c:2,m:"Stratégie Digitale"},
+  {q:"Le funnel de conversion dans l'ordre correct ?",o:["Découverte → Évaluation → Achat → Fidélisation","Trafic → Clic → Achat → Retour","SEO → SEA → Social → Email","Acquisition → Engagement → Conversion → Rétention"],c:0,m:"Stratégie Digitale"},
+  {q:"Si CPA > marge générée, la campagne est :",o:["Rentable","Non rentable","Neutre","Optimale"],c:1,m:"Stratégie Digitale"},
+];
+
+const LEVELS = [
+  {title:"Stagiaire",emoji:"🧑‍💻",color:"#aaa",bg:"#f5f5f5",bar:"linear-gradient(90deg,#ccc,#aaa)",pts:0,desc:"Tu commences tout juste..."},
+  {title:"Chargé de com'",emoji:"📱",color:"#45aaf2",bg:"#e8f6ff",bar:"linear-gradient(90deg,#45aaf2,#2d98da)",pts:5,desc:"Tu gères les réseaux !"},
+  {title:"Chef de projet",emoji:"📊",color:"#a55eea",bg:"#f3e8ff",bar:"linear-gradient(90deg,#a55eea,#8854d0)",pts:10,desc:"Tu pilotes les campagnes !"},
+  {title:"Responsable Mktg",emoji:"🎯",color:"#ff9f43",bg:"#fff3e0",bar:"linear-gradient(90deg,#ff9f43,#e67e22)",pts:15,desc:"Tu décides la stratégie !"},
+  {title:"Directeur Marketing",emoji:"👑",color:"#ff6b9d",bg:"#fff0f6",bar:"linear-gradient(90deg,#ff6b9d,#a55eea)",pts:20,desc:"Tu règnes sur le digital !"},
+];
+
+const OPT_COLORS=[
+  {bg:"#fff0f6",border:"#ffb3d1",hover:"#ffe0ef",label:"#ff6b9d"},
+  {bg:"#f0f8ff",border:"#b3d9ff",hover:"#d6eeff",label:"#45aaf2"},
+  {bg:"#f5f0ff",border:"#d4b3ff",hover:"#ead6ff",label:"#a55eea"},
+  {bg:"#fff8e8",border:"#ffd980",hover:"#fff0c0",label:"#ff9f43"},
+];
+
+// ═══════════ STATE ═══════════
+let S = { teamName:"", roomCode:"", score:0, currentQ:0, answered:false, questions:[] };
+let pollTimer = null;
+
+function getLvl(score){let i=0;for(let j=0;j<LEVELS.length;j++)if(score>=LEVELS[j].pts)i=j;return i;}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+id).classList.add('active');}
+function showError(msg){const el=document.getElementById('lobby-error');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',3000);}
+function setLoading(v){document.getElementById('lobby-loading').style.display=v?'block':'none';}
+
+// ═══════════ LOBBY ═══════════
+async function createRoom() {
+  const team = document.getElementById('inp-team').value.trim();
+  if (!team) return showError('✏️ Entre le nom de ton équipe !');
+  if (JSONBIN_KEY === 'COLLE_TA_CLE_API_ICI') return showError('⚠️ Configure la clé JSONBin dans le fichier HTML !');
+  setLoading(true);
+  const code = Math.random().toString(36).substring(2,7).toUpperCase();
+  S.teamName = team; S.roomCode = code;
+  S.questions = [...ALL_Q].sort(()=>Math.random()-.5);
+  await saveTeam(code, team, 0, 0);
+  setLoading(false);
+  startGame();
+}
+
+async function joinRoom() {
+  const team = document.getElementById('inp-team').value.trim();
+  const code = document.getElementById('inp-code').value.trim().toUpperCase();
+  if (!team) return showError('✏️ Entre le nom de ton équipe !');
+  if (!code) return showError('🔑 Entre le code de la salle !');
+  if (JSONBIN_KEY === 'COLLE_TA_CLE_API_ICI') return showError('⚠️ Configure la clé JSONBin dans le fichier HTML !');
+  setLoading(true);
+  try {
+    const data = await readBin();
+    if (!data[code]) { setLoading(false); return showError('❌ Code de salle introuvable !'); }
+    S.teamName = team; S.roomCode = code;
+    S.questions = [...ALL_Q].sort(()=>Math.random()-.5);
+    await saveTeam(code, team, 0, 0);
+    setLoading(false);
+    startGame();
+  } catch(e) { setLoading(false); showError('❌ Erreur de connexion. Vérifie ta clé JSONBin.'); }
+}
+
+// ═══════════ GAME ═══════════
+function startGame() {
+  showScreen('game');
+  document.getElementById('hdr-code').textContent = S.roomCode;
+  document.getElementById('hdr-team').textContent = S.teamName;
+  pollTimer = setInterval(async () => {
+    const teams = await getTeams(S.roomCode);
+    updateLeaderboard(teams);
+    const winner = teams.find(t => t.level >= 4);
+    if (winner) { clearInterval(pollTimer); showWinner(winner.name, teams); }
+  }, 2500);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = S.questions[S.currentQ];
+  S.answered = false;
+  document.getElementById('hdr-emoji').textContent = LEVELS[getLvl(S.score)].emoji;
+  document.getElementById('hdr-qnum').textContent = `Q${S.currentQ+1} / ${S.questions.length}`;
+  const isWA = q.m === "Web Analytics";
+  document.getElementById('q-module').innerHTML = `<span class="pill" style="background:${isWA?'#e8f6ff':'#f5f0ff'};color:${isWA?'#45aaf2':'#a55eea'};border:2px solid ${isWA?'#b3d9ff':'#d4b3ff'}">${isWA?'🌐':'📈'} ${q.m.toUpperCase()}</span>`;
+  const qt = document.getElementById('q-text');
+  qt.textContent = q.q;
+  qt.style.animation = 'none'; setTimeout(()=>qt.style.animation='slide-in .3s ease-out',10);
+  const el = document.getElementById('q-options');
+  el.innerHTML = '';
+  ['A','B','C','D'].forEach((lbl,i) => {
+    const c = OPT_COLORS[i];
+    const btn = document.createElement('button');
+    btn.style.cssText = `padding:16px 18px;border-radius:18px;background:${c.bg};border:2px solid ${c.border};color:#2d2d2d;font-size:14px;text-align:left;line-height:1.5;width:100%;font-weight:700;font-family:'Nunito',sans-serif`;
+    btn.innerHTML = `<span style="display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;background:${c.label};color:white;font-weight:900;font-size:12px;margin-right:10px;flex-shrink:0;vertical-align:middle;box-shadow:0 2px 0 rgba(0,0,0,.15)">${lbl}</span>${q.o[i]}`;
+    btn.onclick = () => answer(i);
+    btn.onmouseover = () => { if(!S.answered){btn.style.background=c.hover;btn.style.transform='translateY(-2px)';btn.style.boxShadow='0 6px 16px rgba(0,0,0,.1)';}};
+    btn.onmouseout = () => { if(!S.answered){btn.style.background=c.bg;btn.style.transform='';btn.style.boxShadow='';}};
+    el.appendChild(btn);
+  });
+  document.getElementById('q-feedback').style.display = 'none';
+  updateCharCard();
+}
+
+async function answer(idx) {
+  if (S.answered) return;
+  S.answered = true;
+  const q = S.questions[S.currentQ];
+  const correct = idx === q.c;
+  const newScore = correct ? S.score + 1 : S.score;
+  const oldLvl = getLvl(S.score);
+  const newLvl = getLvl(newScore);
+  document.getElementById('q-options').querySelectorAll('button').forEach((btn,i) => {
+    btn.disabled = true; btn.style.transform=''; btn.style.boxShadow='';
+    if (i===q.c) { btn.style.background='#e0fff3'; btn.style.border='2px solid #26de81'; btn.style.color='#1aac63'; }
+    else if (i===idx) { btn.style.background='#fff0f0'; btn.style.border='2px solid #ff5252'; btn.style.color='#cc0000'; btn.style.opacity='.8'; }
+    else { btn.style.opacity='.3'; }
+  });
+  const fb = document.getElementById('q-feedback');
+  fb.style.display = 'flex';
+  if (correct) {
+    fb.style.background='linear-gradient(135deg,#e0fff3,#d4f5e9)'; fb.style.border='2px solid #26de81';
+    fb.innerHTML=`<span style="font-size:28px">✅</span><div><div style="color:#1aac63;font-weight:900;font-size:16px">+1 point ! Excellent ! 🎉</div></div>`;
+    launchConfetti(10);
+  } else {
+    fb.style.background='linear-gradient(135deg,#fff0f0,#ffe8e8)'; fb.style.border='2px solid #ff5252';
+    fb.innerHTML=`<span style="font-size:28px">❌</span><div><div style="color:#cc0000;font-weight:900;font-size:15px">Pas tout à fait...</div><div style="color:#aaa;font-size:12px;margin-top:3px;font-weight:700">✅ <strong style="color:#555">${q.o[q.c]}</strong></div></div>`;
+  }
+  S.score = newScore;
+  document.getElementById('score-display').textContent = newScore;
+  await saveTeam(S.roomCode, S.teamName, newScore, newLvl);
+  if (newLvl > oldLvl) showLevelUp(newLvl);
+  setTimeout(() => { S.currentQ = (S.currentQ+1) % S.questions.length; renderQuestion(); }, 1900);
+}
+
+function updateCharCard() {
+  const lvl = getLvl(S.score);
+  const L = LEVELS[lvl], N = LEVELS[lvl+1];
+  const pIn = S.score - L.pts, pFor = N ? N.pts - L.pts : 5;
+  const prog = Math.min((pIn/pFor)*100, 100);
+  const card = document.getElementById('char-card');
+  card.style.background = L.bg; card.style.border = `2px solid ${L.color}44`;
+  const em = document.getElementById('char-emoji');
+  em.textContent = L.emoji; em.style.background=`${L.color}22`; em.style.border=`3px solid ${L.color}`; em.style.boxShadow=`0 4px 12px ${L.color}44`; em.style.filter = lvl===0?'grayscale(1)':'none';
+  document.getElementById('char-teamname').textContent = S.teamName;
+  const cl = document.getElementById('char-level'); cl.style.color=L.color; cl.textContent=L.title;
+  document.getElementById('char-desc').textContent = L.desc;
+  const pl = document.getElementById('char-prog-label');
+  pl.innerHTML = N ? `<span>→ ${N.title}</span><span style="color:${L.color}">${pIn}/${pFor}</span>` : `<span style="color:${L.color};font-weight:900">🏆 MAX LEVEL !</span>`;
+  const bar = document.getElementById('char-bar'); bar.style.width=prog+'%'; bar.style.background=L.bar;
+  const cp = document.getElementById('career-path'); cp.innerHTML='';
+  LEVELS.forEach((l,i) => {
+    const done=i<lvl, active=i===lvl;
+    const d = document.createElement('div');
+    d.style.cssText=`display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:12px;background:${active?l.color+'22':done?'#e8fff3':'transparent'};border:${active?`2px solid ${l.color}66`:done?'2px solid #26de8155':'2px solid transparent'};opacity:${i>lvl+1?.3:1};transition:all .3s;margin-bottom:4px`;
+    d.innerHTML=`<span style="font-size:16px">${l.emoji}</span><span style="font-size:11px;font-weight:800;color:${active?l.color:done?'#26de81':'#ccc'};flex:1">${l.title}</span>${done?'<span style="color:#26de81">✓</span>':active?`<div style="width:7px;height:7px;border-radius:50%;background:${l.color};box-shadow:0 0 8px ${l.color}"></div>`:''}`;
+    cp.appendChild(d);
+  });
+}
+
+function updateLeaderboard(teams) {
+  const el = document.getElementById('leaderboard'); el.innerHTML='';
+  const medals=['🥇','🥈','🥉'];
+  teams.forEach((t,i) => {
+    const isMe = t.name===S.teamName;
+    const L = LEVELS[t.level];
+    const d = document.createElement('div');
+    d.style.cssText=`display:flex;justify-content:space-between;align-items:center;padding:6px 10px;border-radius:10px;background:${isMe?L.color+'22':'transparent'};border:${isMe?`2px solid ${L.color}44`:'2px solid transparent'};margin-bottom:4px`;
+    d.innerHTML=`<div style="display:flex;align-items:center;gap:6px"><span>${medals[i]||'  '}</span><span style="font-size:12px;font-weight:${isMe?900:700};color:${isMe?L.color:'#aaa'}">${t.name}</span></div><span style="font-size:16px">${L.emoji}</span>`;
+    el.appendChild(d);
+  });
+}
+
+function showLevelUp(newLvl) {
+  const L = LEVELS[newLvl];
+  document.getElementById('lu-emoji').textContent = L.emoji;
+  document.getElementById('lu-title').style.color = L.color;
+  document.getElementById('lu-title').textContent = L.title;
+  document.getElementById('lu-desc').textContent = L.desc;
+  const ol = document.getElementById('levelup-overlay');
+  ol.style.display='flex'; launchConfetti(30);
+  setTimeout(()=>ol.style.display='none', 2400);
+}
+
+function launchConfetti(count=12) {
+  const colors=['#ff6b9d','#ff9f43','#ffd32a','#26de81','#45aaf2','#a55eea'];
+  for (let i=0;i<count;i++) {
+    setTimeout(()=>{
+      const c=document.createElement('div'); c.className='confetti-piece';
+      c.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*40}vh;background:${colors[Math.floor(Math.random()*colors.length)]};transform:rotate(${Math.random()*360}deg);animation-duration:${.8+Math.random()*.8}s`;
+      document.body.appendChild(c); setTimeout(()=>c.remove(),2000);
+    }, i*40);
+  }
+}
+
+function showWinner(winnerName, teams) {
+  clearInterval(pollTimer); launchConfetti(60);
+  document.getElementById('winner-name').textContent = '👑 '+winnerName+' !';
+  const fl = document.getElementById('final-leaderboard'); fl.innerHTML='';
+  const medals=['🥇','🥈','🥉'];
+  teams.forEach((t,i) => {
+    const L=LEVELS[t.level], d=document.createElement('div');
+    d.style.cssText=`display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:${i<teams.length-1?'2px dashed #f0f0f0':'none'}`;
+    d.innerHTML=`<div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">${medals[i]||''}</span><span style="font-weight:800">${t.name}</span></div><div style="text-align:right"><div style="color:${L.color};font-size:13px;font-weight:800">${L.emoji} ${L.title}</div><div style="color:#ccc;font-size:11px">${t.score} pts</div></div>`;
+    fl.appendChild(d);
+  });
+  showScreen('winner');
+}
+</script>
+</body>
+</html>
